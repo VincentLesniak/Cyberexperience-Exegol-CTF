@@ -44,7 +44,7 @@ Disallow: /1337_53CR37_l41r
 Nous avons inspecté le répertoire caché trouvé à l'étape précédente :
 
 ```bash
-curl [http://10.10.0.18/1337_53CR37_l41r/](http://10.10.0.18/1337_53CR37_l41r/)
+curl http://10.10.0.18/1337_53CR37_l41r/
 ```
 
 En analysant le code source HTML renvoyé, nous avons trouvé un mot de passe en clair laissé dans un paragraphe `<p>` :
