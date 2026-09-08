@@ -70,7 +70,7 @@ Nous avons obtenu un shell sur la machine `the_continent` en tant que `jaskier`.
 
 ---
 
-## 5. Énumération Système et Élévation de Privilèges (En cours)
+## 5. Énumération Système et Élévation de Privilèges
 
 Une fois connectés, nous avons inspecté le dossier `/home` et identifié plusieurs utilisateurs : `ciri`, `geralt`, `jaskier`, `yen`.
 
@@ -94,6 +94,77 @@ Cette règle indique que `jaskier` est autorisé à exécuter le script Python `
 
 ---
 
-# Prochaine étape logique
+## 6. Exploitation via Python Module Hijacking (Vers l'utilisateur yen)
 
-Puisque le fichier `/home/jaskier/toss-a-coin.py` se trouve dans le répertoire personnel de l'utilisateur courant, il y a de fortes chances qu'il soit modifiable par `jaskier` (à vérifier avec `ls -la`). S'il est modifiable, nous pouvons injecter du code Python malveillant à l'intérieur, puis l'exécuter via `sudo -u yen` pour obtenir un shell en tant que `yen`.
+En lisant le contenu du script `/home/jaskier/toss-a-coin.py`, on constate qu'il importe le module natif `random`. 
+Puisque ce script est exécuté depuis le répertoire `/home/jaskier` (sur lequel l'utilisateur courant a les droits d'écriture), il est possible de créer un fichier nommé `random.py` localement. Ce faux fichier sera chargé par Python en priorité par rapport au module standard du système.
+
+```bash
+cat > /home/jaskier/random.py <<'EOF'
+import os
+os.system("/bin/bash")
+EOF
+```
+
+En lançant l'exécution du script avec `sudo -u yen`, notre faux module est chargé et nous obtenons un shell sous l'identité de `yen`.
+
+---
+
+## 7. Exploitation via PATH Hijacking (Vers l'utilisateur geralt)
+
+Une fois connecté sur le compte de `yen`, l'inspection de son répertoire révèle un binaire nommé `portal` qui possède des permissions SUID spéciales. 
+L'extraction des chaînes de caractères de cet exécutable (avec la commande `strings`) montre qu'il fait appel à la commande système `date` sans spécifier son chemin absolu (`/usr/bin/date`).
+
+Le système d'exploitation va donc chercher ce programme en parcourant les dossiers listés dans la variable d'environnement `$PATH`.
+
+```bash
+mkdir -p /tmp/fakebin
+cat > /tmp/fakebin/date <<'EOF'
+#!/bin/bash
+exec /bin/bash -p
+EOF
+chmod +x /tmp/fakebin/date
+
+export PATH=/tmp/fakebin:$PATH
+```
+
+En exécutant `/home/yen/portal`, Linux trouve notre faux programme `date` en premier et l'exécute, nous octroyant un shell avec les privilèges de l'utilisateur `geralt`.
+
+---
+
+## 8. Élévation finale (Vers root)
+
+Sur le compte de `geralt`, une vérification des permissions sudo révèle une nouvelle règle critique :
+* `geralt ALL = (root) NOPASSWD: /usr/bin/perl`
+
+Cette configuration autorise `geralt` à exécuter l'interpréteur Perl en tant que `root`, sans fournir de mot de passe. Le langage Perl permettant nativement d'interagir avec le système, l'élévation finale est très rapide.
+
+```bash
+sudo /usr/bin/perl -e 'exec "/bin/bash";'
+```
+
+Le shell `root` obtenu permet finalement de lire le fichier `/root/root.txt` et de récupérer le flag.
+
+---
+
+# Chaîne complète d'exploitation
+
+Authentification SSH réussie avec le compte `jaskier`.
+ ↓
+Exécution d'un script via `sudo` vers le compte `yen`.
+ ↓
+Détournement de bibliothèque (**Python Module Hijacking**) avec un faux fichier `random.py`.
+ ↓
+Énumération et exécution du binaire SUID `portal`.
+ ↓
+Détournement de variable d'environnement (**PATH Hijacking**) via un faux exécutable `date` pour devenir `geralt`.
+ ↓
+Abus de la permission `sudo NOPASSWD` sur le binaire `/usr/bin/perl` pour devenir superutilisateur.
+ ↓
+Lecture du flag `root`.
+
+# Faiblesses utilisées
+
+1. **Python Module Hijacking** : L'exécution d'un programme Python disposant de privilèges depuis un répertoire où un attaquant possède des droits d'écriture permet de falsifier des dépendances (les modules importés).
+2. **PATH Hijacking** : L'omission des chemins absolus lors d'appels système dans un exécutable SUID permet à un attaquant de forcer le programme à exécuter des binaires malveillants en modifiant la variable d'environnement `$PATH`.
+3. **Configuration sudo dangereuse** : Permettre l'exécution sans mot de passe d'un langage de script puissant comme Perl (qui peut nativement faire des appels système) équivaut à donner un accès administrateur direct à l'utilisateur.
