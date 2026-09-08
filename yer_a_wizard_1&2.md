@@ -95,7 +95,7 @@ IAlreadySaidTooMuch
 Nous obtenons un shell sur la machine. Nous avons lu le fichier `user.txt` qui contenait une chaîne en Base64. Après trois décodages successifs, nous avons obtenu le premier flag :
 
 ```text
-{EPI-masked-flag}
+flag
 ```
 
 ---
