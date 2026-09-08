@@ -1,4 +1,4 @@
-# Rapport — The Continent
+# Rapport — TOSS A COIN
 
 ## 1. Initialisation de l'environnement
 
