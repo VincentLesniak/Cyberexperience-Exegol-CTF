@@ -373,7 +373,7 @@ comme identifiants potentiels.
 
 ### 9. Tests sur l'endpoint API (comportement de la vérification de clé)
 
-Plusieurs tentatives de commandes curl : [Voir grandline_curl_failed](./research/grandline_curl_failed.md) .
+Plusieurs tentatives de commandes curl : [Voir grandline_curl_failed](/research/grandline_curl_failed.md) .
 
 
 Test avec la clé retrouvée dans l'historique Git, sur `admin` :
@@ -483,3 +483,7 @@ cat ~/user.txt
 > ![Cat user.txt](/screenshots/grandline/cat_user.png)
 
 **Flag :** `{EPI-masked-flag}`
+
+
+
+[Voir Grandline #2](/fuzz/grandline_2.md)
