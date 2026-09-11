@@ -373,7 +373,7 @@ comme identifiants potentiels.
 
 ### 9. Tests sur l'endpoint API (comportement de la vérification de clé)
 
-Plusieurs tentatives de commandes curl : [Voir grandline_curl_failed](/research/grandline_curl_failed.md) .
+Plusieurs tentatives de commandes curl : [Voir grandline_curl_failed](/research/grandline/grandline_curl_failed.md) .
 
 
 Test avec la clé retrouvée dans l'historique Git, sur `admin` :
