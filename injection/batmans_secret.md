@@ -197,3 +197,5 @@ cat report.txt
 Le service TCP brut Gotham Hotline (port 3000) accepte, après une phase d'authentification par mot de passe fixe, une entrée libre directement injectée dans un appel `os.system()` côté serveur, sans aucune validation ni échappement. 
 
 Cette absence de séparation entre donnée utilisateur et commande shell (injection de commande OS) permet d'exécuter des commandes arbitraires avec les privilèges du script (`bruce`), le dossier `logs` exposé en écriture via FTP anonyme servant de canal de récupération des résultats, faute de retour direct du service.
+
+[Voir Batman's Secret #2](/injection/batmans_secret_2.md)
