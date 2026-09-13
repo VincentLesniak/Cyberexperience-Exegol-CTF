@@ -180,7 +180,7 @@ on va commencer par CURL, GOBUSTERiser et ffufer l’ip avec le port http
 ```
 
 # on devra surement se focaliser sur les ports 139 et 445 par la suite mais creusons un peu plus
-GOBUSTER 
+# GOBUSTER 
 
 l’idée étant de ratisser large, voir très large j’ai ciblé les extensions html, bak, sql, json, txt, php en utilisant la librairie common.txt
 
