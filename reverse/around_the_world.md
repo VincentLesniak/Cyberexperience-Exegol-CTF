@@ -59,6 +59,8 @@ curl -X POST http://<IP_CIBLE>:5555/api/calculate \
   -i
 ```
 
+le flag: {EPI-masked-flag}
+
 ## Chaîne complète d'exploitation
 
 Nmap (Découverte port 5555 Node.js Express)
