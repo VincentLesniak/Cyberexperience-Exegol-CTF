@@ -162,7 +162,7 @@ Cette commande indique à `awk` d'afficher (`print`) chaque ligne du fichier cib
 Résultat :
 
 ```text
-le Flag
+{EPI-masked-flag}
 ```
 
 Le filtre a été contourné avec succès, dévoilant le flag utilisateur.
