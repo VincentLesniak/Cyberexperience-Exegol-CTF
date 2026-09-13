@@ -1,4 +1,26 @@
-# **Compte-rendu d'exploitation : Around the World (1999)**
+> ![Around the world](/screenshots/around_the_world/around_the_world.png)
+# Compte-rendu : Around the World (1999)
+
+**Difficulté :** Hard
+**Objectif :** récupérer `user.txt`
+**Catégorie :** Reverse
+
+
+## Techniques utilisées
+
+- Reconnaissance et énumération des routes d'une application web Node.js
+- Exploitation d'une faille logique (race condition) sur un mécanisme métier
+- Contournement d'un contrôle d'accès fonctionnel basé sur un solde
+- Exécution de code à distance (RCE) via injection de code Node.js non sécurisé
+
+## Outils utilisés
+
+- curl - création de compte, authentification et interaction avec
+  l'API
+- Requêtes HTTP répétées / scriptées - exploitation de la race
+  condition sur les transferts d'or
+- Cookie de session (`connect.sid`) - maintien de l'authentification
+  entre les requêtes
 
 ## **1. Reconnaissance et Analyse Initiale**
 * **Cible :** Application Web Node.js / Express tournant sur le port `5555`.
@@ -59,7 +81,11 @@ Exécution de la commande système cat /home/*/user.txt
  ↓
 Flag utilisateur
 
-## Faiblesses utilisées
+```
+
+```
+
+## Conclusions
 
 * **Gestion de session prévisible et signée** : L'utilisation de cookies de session standards (`connect.sid`) gérés par `express-session` permet d'authentifier les utilisateurs, mais repose entièrement sur la robustesse du secret de signature côté serveur.
 * **Défaut de logique métier (Race Condition)** : Le mécanisme de transfert d'or (`/giving.html`) souffre d'un défaut de concurrence, permettant de spammer les requêtes pour dupliquer les fonds virtuels de manière anormale.

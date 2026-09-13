@@ -1,4 +1,33 @@
-# Compte-rendu : Jormungandr
+> ![Jormungandr](/screenshots/jormungandr/jormungandr.png)
+# Challenge Jormungandr
+
+**Difficulté :** Medium
+**Objectif :** récupérer `user.txt`
+**Catégorie :** Reverse
+
+## Techniques utilisées
+
+- Reconnaissance réseau (scan de ports)
+- Accès FTP anonyme et récupération de fichiers
+- Conversion et traitement de données binaires brutes
+- Désérialisation d'objets Python (Pickle) et reconstruction de fragments
+- Connexion à distance authentifiée (SSH)
+- Exfiltration de fichiers via SCP
+- Décompilation de bytecode Python (reverse engineering)
+- Exploitation d'un service réseau interne (RCE via `subprocess`
+  non sécurisé)
+
+## Outils utilisés
+
+- nmap - scan de ports et détection de services
+- ftp - accès anonyme et récupération de fichiers
+- perl - conversion d'une suite de bits en fichier binaire
+- python (script personnalisé) - désérialisation Pickle et tri des fragments d'identifiants
+- ssh - connexion à distance authentifiée
+- scp - exfiltration de fichiers vers la machine locale
+- pycdc (Decompyle++) - décompilation de bytecode CPython
+- nc (Netcat) - connexion au service TCP interne
+
 
 ## 1. Reconnaissance
 * Cible : Analyse des ports ouverts via Nmap révélant le service FTP sur le port 21 et SSH sur le port 22.
@@ -73,7 +102,11 @@ Exécution de commandes système via subprocess (shell=True)
     ↓
 Lecture de /home/jormungandr/user.txt (Flag final)
 
-# Faiblesses utilisées
+```
+{EPI-masked-flag}
+```
+
+# Conclusions
 
 * Accès FTP anonyme non sécurisé : L'activation de la connexion anonyme sur le serveur FTP permet de récupérer des fichiers cachés ou sensibles sans aucune authentification préalable.
 * Stockage de données sensibles encodées ou sérialisées : La présence de fichiers de cache contenant des objets sérialisés (pickle) ou des données fragmentées permet à un attaquant de reconstituer des identifiants par analyse statique.
