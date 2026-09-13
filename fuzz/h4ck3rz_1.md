@@ -195,7 +195,7 @@ Lecture de /home/titouan/user.txt
 Flag utilisateur
 ```
 
-# Faiblesses utilisées
+# Conclusion
 
 * **Divulgation d'informations via `robots.txt`** : L'utilisation de ce fichier pour cacher des répertoires d'administration (`/1337_53CR37_l41r`) indique exactement aux attaquants où chercher.
 * **Fuite de données sensibles dans le code source** : Laisser des mots de passe en clair dans les paragraphes et des identifiants dans les commentaires HTML (qui sont envoyés au client) compromet directement l'accès.
