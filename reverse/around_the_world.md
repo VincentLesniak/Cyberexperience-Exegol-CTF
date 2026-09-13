@@ -1,5 +1,5 @@
 > ![Around the world](/screenshots/around_the_world/around_the_world.png)
-# Compte-rendu : Around the World (1999)
+# Compte-rendu : Around the World
 
 **Difficulté :** Hard
 **Objectif :** récupérer `user.txt`
