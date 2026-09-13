@@ -1,11 +1,11 @@
 <img width="714" height="450" alt="image" src="https://github.com/user-attachments/assets/7ea112cd-73d5-4cae-8ad1-07805f4d5dfc" />
 
-Non abouti - Celeste Moutain #1
+# Non abouti - Celeste Moutain #1
 
 
 Principe de base, à la récupération de l’ip, c’est ping + nmap complet pour tester tous les ports 
 
-PING
+# PING
 
 ping 10.10.0.17
 
@@ -24,7 +24,7 @@ PING 10.10.0.17 (10.10.0.17) 56(84) bytes of data.
 ```
 le serveur répond
 
-NMAP
+# NMAP
 
 
 ```nmap -sC -sV -p- -T4	IP```
@@ -60,10 +60,10 @@ Nmap done: 1 IP address (1 host up) scanned in 29.08 seconds
 
 ```
 
-port qui ont répondu : 22, 80, 139, 445
+# port qui ont répondu : 22, 80, 139, 445
 
 
-Description des ports : 
+# Description des ports : 
 
 22 SSH connection 
 80 http 
@@ -93,7 +93,7 @@ Par quoi on creuse ? C’est par où Azur ?
 on va commencer par CURL, GOBUSTERiser et ffufer l’ip avec le port http
 
 
-CURL 
+# CURL 
 
 ```
 [Sep 11, 2026 - 16:05:54 (CEST)] exegol-BS /workspace # curl -v http://10.10.0.17:80
@@ -171,7 +171,7 @@ CURL
 * Connection #0 to host 10.10.0.17 left intact
 
 
-Un commentaire sort du lot, qui nous dit de : 
+# Un commentaire sort du lot, qui nous dit de : 
 
 ```
 « Sécurisez le partage Samba afin que personne ne puisse accéder à mes e-mails privés. »
@@ -179,7 +179,7 @@ Un commentaire sort du lot, qui nous dit de :
 
 ```
 
-on devra surement se focaliser sur les ports 139 et 445 par la suite mais creusons un peu plus
+# on devra surement se focaliser sur les ports 139 et 445 par la suite mais creusons un peu plus
 GOBUSTER 
 
 l’idée étant de ratisser large, voir très large j’ai ciblé les extensions html, bak, sql, json, txt, php en utilisant la librairie common.txt
@@ -203,7 +203,7 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 ```
 
 
-RAPPORT : 
+# RAPPORT : 
 
 ```
 ===============================================================
