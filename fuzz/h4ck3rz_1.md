@@ -1,6 +1,29 @@
 <img width="686" height="347" alt="image" src="https://github.com/user-attachments/assets/c51862ae-08a7-4a5c-b2a1-6e9c78cae97d" />
 
-# Rapport — H4ck3rz #1
+# Challenge H4ck3rz #1
+
+**Difficulté :** Easy
+**Objectif :** récupérer `user.txt`
+**Catégorie :** FUZZ
+
+## Techniques utilisées
+
+- Connexion VPN au lab
+- Reconnaissance réseau (scan de ports)
+- Divulgation d'informations via `robots.txt`
+- Analyse de code source HTML (revue de code côté client)
+- Élévation de privilèges horizontale via une règle `sudo` mal
+  configurée
+- Contournement d'une liste noire (blacklist) de commandes
+
+## Outils utilisés
+
+- Exegol (environnement de pentest conteneurisé)
+- nmap
+- curl
+- sudo -l
+- awk (utilisé pour contourner la blacklist de lecture)
+
 
 ## 1. Initialisation et Scan de la cible
 
