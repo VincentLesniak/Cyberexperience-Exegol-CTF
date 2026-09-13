@@ -53,6 +53,8 @@ s\udo -u titouan /home/titouan/42sh -p -c "c\at /root/root.txt"
 
 *(Résultat attendu : Affichage du flag Root)*
 
+```{EPI-masked-flag}```
+
 ---
 
 # Chaîne complète d'exploitation (Hackers #2)
