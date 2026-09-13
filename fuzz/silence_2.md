@@ -1,3 +1,4 @@
+<img width="692" height="347" alt="image" src="https://github.com/user-attachments/assets/f61a41fb-4929-4cae-8672-5e0478044398" />
 
 ---
 
@@ -104,6 +105,12 @@ Après avoir patienté une minute (le temps que la tâche Cron se déclenche), l
 * `-p` : Le flag *privileged* indique au shell de conserver l'identifiant utilisateur effectif (EUID) octroyé par le SUID, sans le rabaisser à celui de l'utilisateur courant (`janja`).
 *(Résultat : L'invite de commande passe en root `#`. Le flag `/root/root.txt` peut désormais être lu).*
 
+
+
+```cat /root/root.txt```
+
+```{EPI-masked-flag}```
+
 ---
 
 **Chaîne complète d'exploitation (Silence #2)**
@@ -133,7 +140,7 @@ Compromission totale (Flag Root)
 
 ```
 
-**Faiblesses utilisées**
+# Conclusion
 
 * **Tâche planifiée (Cron) vulnérable :** Faire exécuter par l'utilisateur `root` un script situé dans le répertoire personnel d'un utilisateur standard (ou accessible via d'autres moyens) permet l'exécution de code arbitraire avec les plus hauts privilèges du système.
 * **Mauvaise configuration des partages Samba (SMB) :** Les options `guest ok = yes` et `writable = yes` appliquées au répertoire personnel d'Adam ont créé une violation de contrôle d'accès. Bien que le système de fichiers Linux interdisait l'accès local (`chmod 700`), le service réseau SMB offrait une porte dérobée permettant l'écriture anonyme.
