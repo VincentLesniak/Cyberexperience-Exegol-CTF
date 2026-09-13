@@ -9,7 +9,7 @@ PING
 
 ping 10.10.0.17
 
-
+```
 [Sep 11, 2026 - 15:52:41 (CEST)] exegol-BS /workspace # ping 10.10.0.17
 PING 10.10.0.17 (10.10.0.17) 56(84) bytes of data.
 64 bytes from 10.10.0.17: icmp_seq=1 ttl=63 time=155 ms
@@ -21,15 +21,18 @@ PING 10.10.0.17 (10.10.0.17) 56(84) bytes of data.
 64 bytes from 10.10.0.17: icmp_seq=7 ttl=63 time=47.3 ms
 64 bytes from 10.10.0.17: icmp_seq=8 ttl=63 time=28.7 ms
 64 bytes from 10.10.0.17: icmp_seq=9 ttl=63 time=13.5 ms
-
+```
 le serveur répond
 
 NMAP
 
 
-nmap -sC -sV -p- -T4	IP
+```nmap -sC -sV -p- -T4	IP```
+
 là en l’occurence : nmap -sC -sV -p- -T4 10.10.0.17
 
+
+```
 [Sep 11, 2026 - 15:52:00 (CEST)] exegol-BS /workspace # nmap -sC -sV -p- -T4 10.10.0.17     
 Starting Nmap 7.93 ( https://nmap.org ) at 2026-09-11 15:52 CEST
 Nmap scan report for 10.10.0.17
@@ -55,6 +58,8 @@ Host script results:
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 Nmap done: 1 IP address (1 host up) scanned in 29.08 seconds
 
+```
+
 port qui ont répondu : 22, 80, 139, 445
 
 
@@ -63,6 +68,8 @@ Description des ports :
 22 SSH connection 
 80 http 
 139, 445 SMB
+
+```
 
 Le port 139 (TCP) est le port par défaut du Service de Session NetBIOS (netbios-ssn), utilisé historiquement pour le partage de fichiers et d'imprimantes via le protocole SMB (Server Message Block) sur les réseaux Windows. 
 
@@ -75,7 +82,7 @@ Développé initialement par IBM en 1983 et ensuite adopté par Microsoft, il es
 Les versions modernes (SMB 2 et SMB 3) offrent des performances accrues, le chiffrement de bout en bout, la compression et le multicanal (SMB Multichannel), contrairement à l'ancienne version SMB 1.0 qui est aujourd'hui considérée comme obsolète et vulnérable. Sur les systèmes non-Windows (Linux, Unix), l'implémentation open-source Samba est couramment utilisée pour assurer la compatibilité avec le protocole SMB.
 
 
-
+```
 
 
 
@@ -88,6 +95,7 @@ on va commencer par CURL, GOBUSTERiser et ffufer l’ip avec le port http
 
 CURL 
 
+```
 [Sep 11, 2026 - 16:05:54 (CEST)] exegol-BS /workspace # curl -v http://10.10.0.17:80
 *   Trying 10.10.0.17:80...
 * Connected to 10.10.0.17 (10.10.0.17) port 80 (#0)
@@ -105,7 +113,9 @@ CURL
 < Content-Length: 2627
 < Vary: Accept-Encoding
 < Content-Type: text/html
-< 
+<
+
+```
 
 ```
 <!DOCTYPE html>
@@ -163,13 +173,18 @@ CURL
 
 Un commentaire sort du lot, qui nous dit de : 
 
+```
 « Sécurisez le partage Samba afin que personne ne puisse accéder à mes e-mails privés. »
 <!-- Note to self: securise the samba share so no one can access my private emails. -->
+
+```
 
 on devra surement se focaliser sur les ports 139 et 445 par la suite mais creusons un peu plus
 GOBUSTER 
 
 l’idée étant de ratisser large, voir très large j’ai ciblé les extensions html, bak, sql, json, txt, php en utilisant la librairie common.txt
+
+```
 
 [Sep 11, 2026 - 16:06:02 (CEST)] exegol-BS /workspace # gobuster dir -u http://10.10.0.17:80/ -w /usr/share/seclists/Discovery/Web-Content/common.txt -x txt,php,html,bak,sql,json
 ===============================================================
@@ -185,9 +200,12 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 [+] Extensions:              html,bak,sql,json,txt,php
 [+] Timeout:                 10s
 
+```
+
 
 RAPPORT : 
 
+```
 ===============================================================
 Starting gobuster in directory enumeration mode
 ===============================================================
@@ -221,6 +239,8 @@ Progress: 33257 / 33257 (100.00%)
 ===============================================================
 Finished
 ===============================================================
+
+```
 
 
 Deux chemins vers des dossiers, images et styles sont sortis des résultats.  
