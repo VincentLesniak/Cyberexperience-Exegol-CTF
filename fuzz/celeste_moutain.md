@@ -106,6 +106,8 @@ CURL
 < Vary: Accept-Encoding
 < Content-Type: text/html
 < 
+
+```
 <!DOCTYPE html>
 <html>
     <head>
@@ -154,6 +156,8 @@ CURL
         <script src="celeste.js" type="text/javascript"></script>
     </body>
 </html>
+
+```
 * Connection #0 to host 10.10.0.17 left intact
 
 
