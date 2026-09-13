@@ -1,9 +1,24 @@
 <img width="686" height="347" alt="image" src="https://github.com/user-attachments/assets/2ce31472-e2a7-43fd-acf2-b26d191f26a7" />
 
+# Challenge H4ck3rz #2
 
-# Rapport — H4ck3rz #2
+**Difficulté :** Easy
+**Objectif :** récupérer `root.txt`
+**Catégorie :** FUZZ
+**Point de départ :** accès `www-data` avec droits sudo vers `titouan` (obtenu dans [H4ck3rz #1](/fuzz/h4ck3rz_1.md))
 
----
+## Techniques utilisées
+
+- Contournement d'une liste noire (blacklist) de commandes via   échappement de caractères
+- Exploitation d'un binaire SUID personnalisé
+- Élévation de privilèges via maintien de l'EUID (option `-p`)
+
+## Outils utilisés
+
+- sudo -u (exécution en tant qu'un autre utilisateur)
+- bash (invocation via échappement de caractères)
+- 42sh (binaire SUID root, détourné)
+
 
 ## 1. Nouvelle énumération et contournement avancé de la blacklist
 
