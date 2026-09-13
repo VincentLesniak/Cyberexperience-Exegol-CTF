@@ -1,7 +1,29 @@
 <img width="692" height="347" alt="image" src="https://github.com/user-attachments/assets/c62ef106-28ec-4b1b-907c-ed90cc45cea0" />
 
+# Challenge Silence #1
 
-# RAPPORT SILENCE #1
+**Difficulté :** Easy
+**Objectif :** récupérer `user.txt`
+**Catégorie :** FUZZ
+
+## Techniques utilisées
+
+- Reconnaissance réseau (scan de ports)
+- Énumération web (répertoires/fichiers)
+- Exploitation d'un directory listing activé
+- Déchiffrement GPG à partir d'une clé privée mal protégée
+- Extraction de données depuis un fichier Excel (arborescence XML)
+- Réutilisation de mots de passe (fuite vers un accès SSH)
+
+## Outils utilisés
+
+- nmap - scan de ports
+- gobuster - énumération de répertoires web
+- curl - interaction HTTP manuelle
+- gpg - import de clé privée et déchiffrement
+- unzip - extraction d'archive et inspection du format XLSX
+- ssh - connexion à distance authentifiée
+
 
 ---
 

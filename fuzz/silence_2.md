@@ -1,8 +1,28 @@
 <img width="692" height="347" alt="image" src="https://github.com/user-attachments/assets/f61a41fb-4929-4cae-8672-5e0478044398" />
 
----
+# Challenge Silence #2
 
-# RAPPORT SILENCE #2
+**Difficulté :** Medium
+**Objectif :** récupérer `root.txt`
+**Catégorie :** FUZZ
+**Point de départ :** accès SSH en tant que `janja` (obtenu dans
+[Silence #1](/fuzz/silence_1.md))
+
+## Techniques utilisées
+
+- Énumération post-exploitation automatisée (LinPEAS)
+- Analyse de tâches planifiées (Cron) exécutées en `root`
+- Exploitation d'un partage Samba (SMB) mal configuré (accès anonyme en écriture)
+- Contournement de permissions Linux via un service réseau
+- Tunneling SSH (port forwarding local)
+- Élévation de privilèges via écrasement de script et bit SUID
+
+## Outils utilisés
+
+- linpeas.sh - énumération locale automatisée
+- ssh -L - tunneling SSH (redirection de port local)
+- smbclient - interaction avec un partage SMB/CIFS
+- chmod - modification de permissions (bit SUID)
 
 ---
 
