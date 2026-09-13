@@ -1,3 +1,5 @@
+<img width="686" height="347" alt="image" src="https://github.com/user-attachments/assets/c51862ae-08a7-4a5c-b2a1-6e9c78cae97d" />
+
 # Rapport — H4ck3rz #1
 
 ## 1. Initialisation et Scan de la cible
