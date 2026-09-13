@@ -1,3 +1,6 @@
+<img width="692" height="347" alt="image" src="https://github.com/user-attachments/assets/c62ef106-28ec-4b1b-907c-ed90cc45cea0" />
+
+
 # RAPPORT SILENCE #1
 
 ---
@@ -119,7 +122,7 @@ nano user.txt
 * `nano` : Ouvre l'éditeur de texte en ligne de commande Nano.
 * `user.txt` : Le fichier de travail ciblé contenant la preuve de compromission.
 
-*(Résultat attendu : Affichage du flag Utilisateur)*
+```*{EPI-masked-flag}*```
 
 ---
 
@@ -147,7 +150,7 @@ Compromission initiale (Flag Utilisateur)
 
 ---
 
-# Faiblesses utilisées
+# Conclusion
 
 * **Directory Listing (Index of) activé** : La configuration du serveur Apache sur le port 80 autorise le listage des répertoires. Cela a permis de naviguer visuellement dans le dossier `/hidden/` et de télécharger directement l'archive `stats.zip` au lieu de devoir deviner le nom exact des fichiers qu'elle contient.
 * **Mauvaise gestion des secrets (Stockage de clé privée)** : Laisser une clé privée GPG (`.hidden-key`) dans le même répertoire que les données qu'elle est censée protéger (`ClimbersStats.xlsx.gpg`) annule totalement le principe du chiffrement.
