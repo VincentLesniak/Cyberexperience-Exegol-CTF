@@ -1,3 +1,5 @@
+<img width="686" height="347" alt="image" src="https://github.com/user-attachments/assets/c51862ae-08a7-4a5c-b2a1-6e9c78cae97d" />
+
 # Rapport — H4ck3rz #1
 
 ## 1. Initialisation et Scan de la cible
@@ -162,7 +164,7 @@ Cette commande indique à `awk` d'afficher (`print`) chaque ligne du fichier cib
 Résultat :
 
 ```text
-le Flag
+{EPI-masked-flag}
 ```
 
 Le filtre a été contourné avec succès, dévoilant le flag utilisateur.
@@ -193,7 +195,7 @@ Lecture de /home/titouan/user.txt
 Flag utilisateur
 ```
 
-# Faiblesses utilisées
+# Conclusion
 
 * **Divulgation d'informations via `robots.txt`** : L'utilisation de ce fichier pour cacher des répertoires d'administration (`/1337_53CR37_l41r`) indique exactement aux attaquants où chercher.
 * **Fuite de données sensibles dans le code source** : Laisser des mots de passe en clair dans les paragraphes et des identifiants dans les commentaires HTML (qui sont envoyés au client) compromet directement l'accès.

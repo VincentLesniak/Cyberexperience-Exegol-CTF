@@ -1,3 +1,6 @@
+<img width="686" height="347" alt="image" src="https://github.com/user-attachments/assets/2ce31472-e2a7-43fd-acf2-b26d191f26a7" />
+
+
 # Rapport — H4ck3rz #2
 
 ---
@@ -53,6 +56,8 @@ s\udo -u titouan /home/titouan/42sh -p -c "c\at /root/root.txt"
 
 *(Résultat attendu : Affichage du flag Root)*
 
+```{EPI-masked-flag}```
+
 ---
 
 # Chaîne complète d'exploitation (Hackers #2)
@@ -76,7 +81,7 @@ Compromission totale (Flag Root)
 
 ---
 
-# Faiblesses utilisées
+# Conclusion
 
 * **Mauvaise configuration SUID (Set-owner User ID)** : Le binaire personnalisé `42sh` appartient à `root` et possède le bit SUID (`s`) activé. Le fait de laisser un shell avec de tels droits accessible à un utilisateur standard permet une élévation de privilèges triviale (Privilege Escalation) vers une compromission totale de la machine.
 * **Validation des entrées défaillante (Blacklist naïve)** : Le filtre de sécurité implémenté analyse les commandes brutes sans les normaliser. L'ajout d'un simple caractère d'échappement (`\`) permet de fragmenter les mots-clés (`s\udo`, `b\ash`, `c\at`) et de rendre le filtre totalement aveugle, tout en restant parfaitement interprétable par le système Linux. Les listes noires sont conceptuellement vulnérables à ce type de contournement syntaxique.
