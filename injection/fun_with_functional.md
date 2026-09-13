@@ -278,3 +278,5 @@ curl -v http://IP:5001/uploads/test.hs
 Le flag `user.txt` a été obtenu par exploitation d'une exécution de code arbitraire (RCE) via un formulaire d'upload de fichiers Haskell.
 
 Le serveur compile et exécute sans restriction tout code source reçu, ce qui permet d'appeler des commandes système via le module `System.Process`.
+
+[Voir Fun with functional #2](/injection/fun_with_functional_2.md)
